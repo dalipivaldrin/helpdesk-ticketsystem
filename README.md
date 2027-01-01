@@ -2,6 +2,8 @@
 
 Ein kleines Ticketsystem für den 1st Level Support. Es läuft komplett im Browser, ohne Installation und ohne Server.
 
+**▶ Demo ausprobieren:** https://dalipivaldrin.github.io/helpdesk-ticketsystem/
+
 ## Funktionen
 
 - Tickets erfassen, suchen und filtern
