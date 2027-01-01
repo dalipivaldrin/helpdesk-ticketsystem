@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helpdesk-Ticketsystem</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Helpdesk</h1>
+  <button id="neu" type="button">Neues Ticket</button>
+</header>
+<main>
+  <dl class="zahlen">
+    <div><dt>Aktiv</dt><dd id="k-aktiv"></dd></div>
+    <div><dt>Überfällig</dt><dd id="k-spaet"></dd></div>
+    <div><dt>Gelöst</dt><dd id="k-geloest"></dd></div>
+    <div><dt>Fristgerecht gelöst</dt><dd id="k-sla"></dd></div>
+  </dl>
+  <div class="filter">
+    <input id="suche" type="search" placeholder="Nummer, Titel, Name" aria-label="Tickets suchen">
+    <select id="f-status" aria-label="Status filtern"><option value="">Alle Status</option><option value="aktiv">Nur aktive</option></select>
+    <select id="f-prio" aria-label="Priorität filtern"><option value="">Alle Prioritäten</option></select>
+  </div>
+  <div id="liste"></div>
+  <p id="leer" hidden>Keine Tickets gefunden. Ändere die Suche oder den Filter.</p>
+  <footer>
+    <button id="export" class="neben" type="button">Als CSV exportieren</button>
+    <button id="reset" class="neben" type="button">Demo zurücksetzen</button>
+    <p>Demo mit erfundenen Daten. Alles bleibt in deinem Browser.</p>
+  </footer>
+</main>
+
+<dialog id="formular" aria-labelledby="n-kopf">
+  <form id="n-form">
+    <h2 id="n-kopf">Neues Ticket</h2>
+    <label>Titel<input name="titel" required maxlength="100"></label>
+    <label>Gemeldet von<input name="melder" required maxlength="60"></label>
+    <label>Kategorie<select name="kategorie" id="n-kategorie"></select></label>
+    <div class="paar">
+      <label>Auswirkung<select name="auswirkung" id="n-auswirkung"></select></label>
+      <label>Dringlichkeit<select name="dringlichkeit" id="n-dringlichkeit"></select></label>
+    </div>
+    <p id="n-prio" class="hinweis" aria-live="polite"></p>
+    <label>Beschreibung<textarea name="beschreibung" rows="3" maxlength="1000"></textarea></label>
+    <p id="n-fehler" class="spaet" role="alert"></p>
+    <div class="knoepfe"><button type="button" class="neben" data-zu>Abbrechen</button><button>Ticket erstellen</button></div>
+  </form>
+</dialog>
+
+<dialog id="detail" aria-labelledby="d-titel">
+  <h2 id="d-titel"></h2>
+  <p id="d-info" class="hinweis"></p>
+  <p id="d-text"></p>
+  <h3>Status: <span id="d-status"></span></h3>
+  <div id="d-wechsel" class="knoepfe links"></div>
+  <form id="d-form">
+    <label>Notiz<textarea id="d-notiz" rows="2" required maxlength="1000"></textarea></label>
+    <div class="knoepfe"><button type="button" class="neben" data-zu>Schliessen</button><button>Notiz speichern</button></div>
+  </form>
+  <h3>Verlauf</h3>
+  <ul id="d-verlauf"></ul>
+</dialog>
+<script src="js/tickets.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
